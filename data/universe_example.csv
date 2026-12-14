@@ -1,0 +1,31 @@
+# Copy to data/universe.csv and edit. Peers for each company come from this list.
+# Starter list: large-cap names across the four sector buckets and across regions.
+# Replace with your own selection rule (e.g. top 10-12 by market cap per sector,
+# split US / Europe / Asia) and document the rule in the README.
+ticker
+XOM US Equity
+CVX US Equity
+SHEL LN Equity
+BP/ LN Equity
+TTE FP Equity
+EQNR NO Equity
+857 HK Equity
+NEE US Equity
+DUK US Equity
+SO US Equity
+IBE SM Equity
+ENEL IM Equity
+9501 JT Equity
+BHP AU Equity
+RIO LN Equity
+FCX US Equity
+NUE US Equity
+MT NA Equity
+LIN US Equity
+7203 JT Equity
+1211 HK Equity
+VOW3 GR Equity
+MBG GR Equity
+GM US Equity
+005380 KS Equity
+TSLA US Equity

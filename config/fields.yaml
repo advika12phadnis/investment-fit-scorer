@@ -1,0 +1,47 @@
+# Bloomberg field mnemonics used by the tool.
+#
+# Every field here is pulled with blp.bdp() (current value) unless noted.
+# VERIFY each one in FLDS<GO> on the Terminal before trusting the output:
+# availability differs by subscription, and some fields have close cousins
+# (e.g. trailing vs. forward). Fields marked "verify: true" are the ones
+# I'm least sure of. The left-hand names are what the code uses internally,
+# so if a mnemonic is wrong you only fix it here.
+#
+# Derived in code, not pulled: rule_of_40 = revenue_cagr_3y + ebitda_margin
+
+reference:
+  name:            {bbg: NAME}
+  gics_sector:     {bbg: GICS_SECTOR_NAME}
+  gics_industry:   {bbg: GICS_INDUSTRY_NAME}
+  country:         {bbg: CNTRY_OF_DOMICILE}
+  market_cap_usd:  {bbg: CUR_MKT_CAP, override: {EQY_FUND_CRNCY: USD}}   # in millions
+
+kpis:
+  fcf_yield:        {bbg: FREE_CASH_FLOW_YIELD}
+  net_debt_ebitda:  {bbg: NET_DEBT_TO_EBITDA}
+  dividend_yield:   {bbg: EQY_DVD_YLD_IND}
+  roic:             {bbg: RETURN_ON_INV_CAPITAL}
+  roe:              {bbg: RETURN_COM_EQY}
+  ebit_margin:      {bbg: OPER_MARGIN}
+  ebitda_margin:    {bbg: EBITDA_MARGIN, verify: true}
+  fcf_margin:       {bbg: FREE_CASH_FLOW_MARGIN, verify: true}
+  capex_to_sales:   {bbg: CAPEX_TO_SALES, verify: true}       # fallback: CAPITAL_EXPEND / SALES_REV_TURN
+  rd_to_sales:      {bbg: RESEARCH_AND_DEVELOPMENT_TO_SALES, verify: true}
+  revenue_cagr_3y:  {bbg: SALES_3YR_AVG_GROWTH, verify: true}
+
+valuation:
+  ev_ebitda:        {bbg: CURRENT_EV_TO_T12M_EBITDA}
+  pe_forward:       {bbg: BEST_PE_RATIO}
+  peg:              {bbg: BEST_PEG_RATIO, verify: true}   # forward P/E / expected EPS growth
+
+esg:
+  # Disclosure score, NOT performance. Used only as a secondary "do" input,
+  # because disclosure partly measures "say" (see README, method notes).
+  env_disclosure:   {bbg: ENVIRON_DISCLOSURE_SCORE}
+
+segments:
+  # Pulled with blp.bds(). Bloomberg's product/geographic segment data needs
+  # overrides; check FLDS and the segment help page for the exact setup on
+  # your Terminal. The code expects a table of (segment_name, value).
+  geo_revenue:      {bbg: PG_REVENUE, override: {PRODUCT_GEO_OVERRIDE: G}, verify: true}
+  product_revenue:  {bbg: PG_REVENUE, override: {PRODUCT_GEO_OVERRIDE: P}, verify: true}

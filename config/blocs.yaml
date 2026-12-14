@@ -1,0 +1,43 @@
+# How geographic segment names map to blocs, and how the multipolar pillar
+# treats them. These are judgment calls -- the reasoning is in THESIS.md.
+#
+# Matching is case-insensitive substring, first match wins, top to bottom,
+# so more specific names come first. Unmatched revenue is shown as "unallocated".
+
+blocs:
+  china:            ["china", "greater china", "hong kong", "prc"]
+  us_north_america: ["united states", "u.s.", "usa", "north america", "americas", "canada", "mexico"]
+  europe:           ["europe", "emea", "united kingdom", "uk", "france", "germany", "netherlands", "norway", "italy", "spain"]
+  gulf:             ["middle east", "gulf", "saudi", "uae", "united arab emirates", "qatar"]
+  india:            ["india"]
+  southeast_asia:   ["southeast asia", "asean", "singapore", "indonesia", "vietnam", "malaysia", "thailand", "philippines"]
+  allied_asia:      ["japan", "korea", "australia", "taiwan", "asia pacific", "apac", "asia"]
+  latam_africa:     ["latin america", "south america", "brazil", "africa", "nigeria"]
+
+# The two sides of the US-China split. Everything else is neutral --
+# including US allies, which are deliberately NOT counted as "US side".
+sides: [us_north_america, china]
+
+# Blocs that sell to all sides (see THESIS.md).
+connectors: [gulf, india, southeast_asia]
+
+# Bridge credit is full once each side (or connectors) reaches this share.
+bridge_full_credit: 0.20
+
+# Self-reliance credit (strategic sectors only) is full at this home-bloc share.
+self_reliance_full_credit: 0.50
+
+# One-sided dependence on the rival side, in a strategic sector, above this
+# share of revenue triggers the penalty.
+rival_dependence_threshold: 0.30
+
+# Company country of domicile -> home bloc.
+home_bloc:
+  us_north_america: ["United States", "Canada", "Mexico", "US", "CA", "MX"]
+  china: ["China", "Hong Kong", "CN", "HK"]
+  europe: ["France", "United Kingdom", "Germany", "Netherlands", "Norway", "Italy", "Spain", "FR", "GB", "DE", "NL", "NO", "IT", "ES"]
+  gulf: ["Saudi Arabia", "United Arab Emirates", "Qatar", "SA", "AE", "QA"]
+  india: ["India", "IN"]
+  southeast_asia: ["Singapore", "Indonesia", "Vietnam", "Malaysia", "Thailand", "SG", "ID", "VN", "MY", "TH"]
+  allied_asia: ["Japan", "South Korea", "Australia", "Taiwan", "JP", "KR", "AU", "TW"]
+  latam_africa: ["Brazil", "South Africa", "Nigeria", "BR", "ZA", "NG"]

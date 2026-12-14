@@ -1,0 +1,64 @@
+# Sector buckets: which GICS industries belong, which KPIs each is judged on,
+# and which valuation multiples fit it.
+#
+# kpis: field (from fields.yaml or derived), higher_is_better, weight (sum to 1), why.
+# valuation: multiples used by the valuation pillar (lower vs. peers = cheaper).
+# strategic: true if governments treat the sector as security-critical
+#            (feeds the self-reliance part of the multipolar pillar).
+
+energy:
+  gics_industries: ["Oil, Gas & Consumable Fuels", "Energy Equipment & Services"]
+  strategic: true
+  why: Prices swing with commodities, so judge the business through the cycle.
+  valuation: [ev_ebitda, pe_forward]
+  kpis:
+    fcf_yield:       {higher_is_better: true,  weight: 0.30, why: "Cash left after reinvestment, relative to price. That's what funds dividends and buybacks."}
+    net_debt_ebitda: {higher_is_better: false, weight: 0.25, why: "Low debt is what lets a company survive an oil price crash without cutting the dividend."}
+    dividend_yield:  {higher_is_better: true,  weight: 0.20, why: "Most of the return for majors comes as cash payouts."}
+    roic:            {higher_is_better: true,  weight: 0.25, why: "Whether its projects actually earn more than they cost. Separates disciplined capital allocators from empire builders."}
+
+utilities:
+  gics_industries: ["Electric Utilities", "Multi-Utilities", "Independent Power and Renewable Electricity Producers"]
+  strategic: true
+  why: Regulated, steady demand, funded heavily with debt.
+  valuation: [pe_forward, ev_ebitda]
+  kpis:
+    net_debt_ebitda: {higher_is_better: false, weight: 0.30, why: "The biggest risk. Utilities run high leverage, so the question is how much is too much."}
+    dividend_yield:  {higher_is_better: true,  weight: 0.25, why: "People own utilities for income."}
+    capex_to_sales:  {higher_is_better: true,  weight: 0.20, why: "Regulators let utilities earn a return on what they invest (the rate base), so higher capex means future earnings growth."}
+    roe:             {higher_is_better: true,  weight: 0.25, why: "Regulators set an allowed return on equity; this shows how well the company earns it."}
+
+materials:
+  gics_industries: ["Metals & Mining", "Chemicals", "Construction Materials"]
+  strategic: true
+  why: The most cyclical sector, so judge returns and resilience.
+  valuation: [ev_ebitda]
+  kpis:
+    roic:            {higher_is_better: true,  weight: 0.30, why: "Mining and chemicals are capital-heavy; the winners earn more on each dollar invested."}
+    ebitda_margin:   {higher_is_better: true,  weight: 0.25, why: "Shows who's lowest-cost. The low-cost producer stays profitable when prices drop."}
+    net_debt_ebitda: {higher_is_better: false, weight: 0.25, why: "Leverage at the top of the cycle is what kills miners in the downturn."}
+    fcf_yield:       {higher_is_better: true,  weight: 0.20, why: "Cash generation after heavy reinvestment."}
+
+autos:
+  gics_industries: ["Automobiles", "Automobile Components"]
+  strategic: false
+  why: Thin margins and an expensive EV transition.
+  valuation: [pe_forward, ev_ebitda]
+  kpis:
+    ebit_margin:     {higher_is_better: true,  weight: 0.30, why: "Autos run on low single-digit margins, so small differences matter a lot."}
+    fcf_margin:      {higher_is_better: true,  weight: 0.30, why: "Automakers can report profits while burning cash on retooling; FCF shows the truth."}
+    rd_to_sales:     {higher_is_better: true,  weight: 0.20, why: "The EV and software shift is won through investment. Too little R&D is a warning sign."}
+    revenue_cagr_3y: {higher_is_better: true,  weight: 0.20, why: "Whether it's gaining share or losing ground as the market shifts."}
+
+tech:
+  gics_industries: ["Software", "Semiconductors & Semiconductor Equipment", "IT Services",
+                    "Technology Hardware, Storage & Peripherals", "Communications Equipment",
+                    "Interactive Media & Services"]
+  strategic: true      # chips and AI infrastructure are where export controls bite
+  why: Valued on growth. A high P/E is fine if growth justifies it, so judge growth and price-for-growth, not cheapness.
+  valuation: [peg]     # P/E divided by expected growth: high P/E is OK if growth is high enough
+  kpis:
+    revenue_cagr_3y: {higher_is_better: true,  weight: 0.30, why: "Growth is what tech investors pay for."}
+    rule_of_40:      {higher_is_better: true,  weight: 0.30, why: "Revenue growth + EBITDA margin. Balances growth against profitability; above 40 is healthy."}
+    fcf_margin:      {higher_is_better: true,  weight: 0.20, why: "Whether growth turns into cash, or is bought with spending."}
+    rd_to_sales:     {higher_is_better: true,  weight: 0.20, why: "In AI, falling behind on R&D means falling behind on product."}

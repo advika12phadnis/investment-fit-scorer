@@ -1,0 +1,31 @@
+ticker,name,gics_industry,country,fcf_yield,net_debt_ebitda,dividend_yield,roic,roe,ebit_margin,ebitda_margin,fcf_margin,capex_to_sales,rd_to_sales,revenue_cagr_3y,ev_ebitda,pe_forward,env_disclosure,market_cap_usd,peg
+NWND DEMO Equity,Northwind Energy,"Oil, Gas & Consumable Fuels",France,8.91,0.38,5.63,14.76,6.2,8.79,25.77,8.74,8.95,0.5,9.28,5.28,10.13,71.91,148050.56,1.09
+GULF DEMO Equity,Gulfstream Petroleum,"Oil, Gas & Consumable Fuels",United States,9.11,0.42,5.82,10.8,13.26,11.28,32.34,9.38,7.72,0.5,7.19,4.87,10.83,61.46,248498.86,1.51
+BRNT DEMO Equity,Brent Crown plc,"Oil, Gas & Consumable Fuels",United Kingdom,6.46,0.51,5.42,15.52,13.54,10.64,20.05,12.6,11.23,0.5,0.01,4.73,10.23,58.28,172285.73,10.23
+PRAI DEMO Equity,Prairie Resources,"Oil, Gas & Consumable Fuels",Canada,10.04,1.04,4.93,13.53,8.17,12.72,22.18,7.44,8.17,0.5,-1.19,5.47,6.63,49.98,129765.18,6.63
+FJRD DEMO Equity,Fjord Energi ASA,"Oil, Gas & Consumable Fuels",Norway,10.13,1.48,3.98,9.15,17.43,13.23,17.35,5.47,6.24,0.5,4.85,5.19,9.15,57.38,157535.42,1.89
+DRAG DEMO Equity,Dragon Petrochem,"Oil, Gas & Consumable Fuels",China,9.37,0.6,3.96,9.47,9.22,15.95,22.18,10.05,10.44,0.5,7.99,4.4,9.15,53.8,18759.93,1.15
+CRST DEMO Equity,Crestline Power,Electric Utilities,United States,-2.97,4.0,4.2,3.64,8.24,26.5,35.86,1.69,27.53,0.5,2.15,10.32,19.52,39.27,55860.59,9.08
+ALPN DEMO Equity,Alpine Grid SE,Multi-Utilities,Germany,-0.78,3.55,3.87,4.21,9.47,20.11,47.61,-3.2,26.81,0.5,5.66,13.72,19.51,64.28,81582.57,3.45
+SUNR DEMO Equity,Sunrise Electric,Electric Utilities,Japan,-0.92,4.07,3.41,2.93,10.27,18.89,29.18,-7.08,37.51,0.5,10.99,16.83,18.24,48.13,3000.0,1.66
+MERI DEMO Equity,Meridian Utilities,Multi-Utilities,United Kingdom,-1.44,4.58,3.19,4.79,11.13,20.79,37.05,-7.18,21.6,0.5,4.84,14.54,17.39,71.79,32517.61,3.59
+PAMP DEMO Equity,Pampas Energia,Independent Power and Renewable Electricity Producers,Brazil,-1.9,4.27,5.93,3.77,10.68,15.49,43.59,-0.08,33.75,0.5,3.04,11.89,15.64,45.29,13051.56,5.14
+HRBR DEMO Equity,Harbor Light & Power,Electric Utilities,United States,5.74,5.16,3.68,5.43,11.61,21.1,35.53,3.53,38.43,0.5,5.55,8.55,12.9,79.81,88091.64,2.32
+IRON DEMO Equity,Ironridge Mining,Metals & Mining,Australia,4.85,2.67,1.51,6.63,18.86,12.84,27.95,8.18,11.35,2.13,3.45,7.47,5.85,49.27,14703.09,1.7
+CPRX DEMO Equity,Copperline Inc,Metals & Mining,United States,3.37,1.23,5.15,4.04,15.18,12.13,24.72,14.01,12.15,2.07,2.23,5.46,11.33,53.64,45297.2,5.08
+STLW DEMO Equity,Steelworth AG,Metals & Mining,Germany,6.27,1.68,8.03,23.26,9.88,13.7,13.37,6.05,11.26,1.96,-0.65,5.52,5.56,47.56,8127.57,5.56
+KEMI DEMO Equity,Kemika Chemicals,Chemicals,Netherlands,12.63,1.08,1.92,11.43,4.45,4.26,49.29,2.56,5.61,2.47,17.53,4.74,10.9,55.12,91860.93,0.62
+CMNT DEMO Equity,Cimento Global,Construction Materials,Mexico,5.26,2.12,4.28,9.74,14.2,5.0,25.62,7.67,10.93,0.56,5.36,8.02,12.47,55.28,41594.66,2.33
+BHRT DEMO Equity,Bharat Metals,Metals & Mining,India,3.84,1.75,3.32,24.56,24.44,19.09,20.37,3.44,14.76,1.21,5.4,3.88,14.78,56.82,6687.08,2.74
+KAZE DEMO Equity,Kaze Motor Corp,Automobiles,Japan,8.05,1.05,2.92,7.59,9.74,7.46,17.89,-3.7,5.53,4.76,7.78,4.76,2.73,54.92,119094.01,0.35
+RHEN DEMO Equity,Rhein Automobil AG,Automobiles,Germany,10.46,0.67,3.38,3.79,9.33,10.9,14.33,9.2,8.35,5.16,16.46,6.38,10.48,45.55,52661.83,0.64
+VOLT DEMO Equity,Voltara EV,Automobiles,China,10.96,-0.18,5.06,7.24,16.86,9.25,19.28,6.19,2.86,4.4,-1.03,4.46,12.53,59.56,22042.78,12.53
+MTWN DEMO Equity,Motown Motors,Automobiles,United States,7.13,-0.22,2.16,9.25,16.78,8.83,2.83,4.91,6.14,5.12,15.7,1.37,6.23,58.86,3000.0,0.4
+SEOL DEMO Equity,Seoul Mobility,Automobiles,South Korea,8.47,1.85,2.36,11.26,16.34,7.7,12.94,4.81,4.27,4.28,5.08,6.27,11.0,34.12,44999.64,2.17
+PART DEMO Equity,Partsmith Components,Automobile Components,United States,4.03,0.18,3.9,11.38,11.06,10.99,15.43,6.53,7.11,7.99,4.77,1.49,12.81,43.13,54315.22,2.69
+NRVA DEMO Equity,Nerva Semiconductor,Semiconductors & Semiconductor Equipment,United States,0.6,-1.5,0.5,15.47,33.28,33.24,37.76,10.87,0.5,18.33,14.34,29.59,40.42,57.07,628039.93,2.82
+FORM DEMO Equity,Formosa Foundry,Semiconductors & Semiconductor Equipment,Taiwan,3.8,-1.06,0.51,27.36,37.85,24.06,40.21,22.34,7.29,22.98,-3.92,12.04,14.21,20.0,196520.67,14.21
+LOOM DEMO Equity,Loom Software,Software,United States,2.57,-0.34,1.14,40.93,27.17,41.54,35.92,16.63,4.43,9.12,9.34,21.42,41.64,80.81,3000.0,4.46
+HANS DEMO Equity,Hanseatic Systems,Software,Germany,1.44,-0.12,0.53,3.03,39.14,21.95,29.66,14.3,4.07,20.57,17.73,28.29,36.34,74.81,297164.15,2.05
+XING DEMO Equity,Xingchen Chips,Semiconductors & Semiconductor Equipment,China,4.6,-0.77,1.16,29.6,26.43,31.49,54.51,45.77,8.42,18.96,32.91,16.54,36.0,54.61,494172.46,1.09
+BANG DEMO Equity,Bangalore Digital,IT Services,India,0.62,-2.16,0.5,19.5,24.48,47.37,46.06,15.38,10.09,15.56,16.59,26.85,39.43,49.91,719155.46,2.38

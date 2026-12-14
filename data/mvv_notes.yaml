@@ -1,0 +1,24 @@
+# Optional per-company MVV notes. Keyed by Bloomberg ticker.
+#
+# purpose_keywords: words that identify the business lines the stated purpose
+#                   is about. The code finds the share of segment revenue in
+#                   segments matching these (capital-alignment check).
+# contradictions:   your judgment, 1-5. 5 = no contradictions found,
+#                   1 = serious ones (retreat from targets, scandals, selling
+#                   the very businesses the purpose is about). Always add why + source.
+#
+# The DEMO entries below go with the synthetic mock data.
+
+NWND DEMO Equity:
+  purpose_keywords: [power, renewable]
+  contradictions: {score: 4, why: "Targets held through the price spike (synthetic example)", source: "synthetic"}
+
+BRNT DEMO Equity:
+  purpose_keywords: [low carbon, renewable]
+  contradictions: {score: 2, why: "Cut transition targets two years after setting them (synthetic example)", source: "synthetic"}
+
+STLW DEMO Equity:
+  purpose_keywords: [green steel]
+
+RHEN DEMO Equity:
+  purpose_keywords: [electric]

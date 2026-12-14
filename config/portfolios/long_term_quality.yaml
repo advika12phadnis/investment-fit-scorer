@@ -1,0 +1,37 @@
+# Long-term quality mandate.
+# Owns durable businesses for years: cares most about whether the company is
+# built to last (MVV), whether its strategy is credible (say vs. do), and how
+# it holds up in a fragmented world. Valuation matters but doesn't dominate.
+# All weights and limits are my own choices -- see README for the reasoning.
+
+name: Long-Term Quality
+pillar_weights:
+  sector_kpis: 0.25
+  say_do:      0.20
+  mvv:         0.20
+  multipolar:  0.20
+  valuation:   0.15
+
+hard_screens:
+  market_cap_usd_min: 10000      # $10bn
+  net_debt_ebitda_max: 3.5
+
+limits:
+  sector_max: 0.20               # max share of the equity book in one sector bucket
+  bloc_max: 0.60                 # max revenue-weighted exposure to one bloc
+  new_position_weight: 0.02      # assumed size when testing a new name
+
+verdict_cutoffs:                 # fit score -> verdict
+  strong_fit: 75
+  fit: 60
+  watchlist: 45
+
+# Hypothetical current book (illustrative, not a real portfolio).
+# weight = share of equities; bloc_mix = revenue exposure by bloc.
+holdings:
+  - {name: Example US Integrated Oil, sector: energy,    weight: 0.08, bloc_mix: {us_north_america: 0.6, europe: 0.2, allied_asia: 0.1, southeast_asia: 0.1}}
+  - {name: Example US Utility,        sector: utilities, weight: 0.06, bloc_mix: {us_north_america: 1.0}}
+  - {name: Example EU Utility,        sector: utilities, weight: 0.05, bloc_mix: {europe: 0.9, latam_africa: 0.1}}
+  - {name: Example Japanese Automaker,sector: autos,     weight: 0.06, bloc_mix: {allied_asia: 0.4, us_north_america: 0.35, europe: 0.15, china: 0.1}}
+  - {name: Example Diversified Miner, sector: materials, weight: 0.05, bloc_mix: {china: 0.5, allied_asia: 0.2, europe: 0.15, us_north_america: 0.15}}
+  - {name: Other (non-covered sectors),sector: other,    weight: 0.70, bloc_mix: {us_north_america: 0.65, europe: 0.2, allied_asia: 0.05, india: 0.05, china: 0.05}}

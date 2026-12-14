@@ -1,0 +1,15 @@
+# Private inputs -- never commit
+data/private/
+data/universe.csv
+*.xlsx
+
+# Bloomberg pulls / caches (licensed data stays local)
+data/cache/
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,4 @@
+# Climate commitments, copied or closely paraphrased from each company's own
+# sustainability report / climate page. One row per company. Always fill source.
+# The say score reads commitment_text (see src/pillars/say_do.py for the rules).
+ticker,commitment_text,source

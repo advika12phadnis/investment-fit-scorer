@@ -1,0 +1,4 @@
+# Hand-collected low-carbon capex as % of total capex, from annual reports.
+# Definitions differ by company -- note what you counted in the source column
+# (e.g. "Integrated Power capex / total capex, AR 2025 p.X").
+ticker,lowcarbon_capex_pct,year,source
