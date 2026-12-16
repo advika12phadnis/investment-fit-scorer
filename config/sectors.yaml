@@ -2,7 +2,8 @@
 # and which valuation multiples fit it.
 #
 # kpis: field (from fields.yaml or derived), higher_is_better, weight (sum to 1), why.
-# valuation: multiples used by the valuation pillar (lower vs. peers = cheaper).
+# valuation: justified = which justified multiple to use (ev_ic, pb or pe);
+#            multiples + quality = fallback peer comparison when it can't be computed.
 # strategic: true if governments treat the sector as security-critical
 #            (feeds the self-reliance part of the multipolar pillar).
 
@@ -10,7 +11,10 @@ energy:
   gics_industries: ["Oil, Gas & Consumable Fuels", "Energy Equipment & Services"]
   strategic: true
   why: Prices swing with commodities, so judge the business through the cycle.
-  valuation: [ev_ebitda, pe_forward]
+  valuation:
+    justified: ev_ic                     # see config/valuation.yaml
+    multiples: [ev_ebitda, pe_forward]
+    quality: [roic]                      # paying more is fine if returns on capital are higher
   kpis:
     fcf_yield:       {higher_is_better: true,  weight: 0.30, why: "Cash left after reinvestment, relative to price. That's what funds dividends and buybacks."}
     net_debt_ebitda: {higher_is_better: false, weight: 0.25, why: "Low debt is what lets a company survive an oil price crash without cutting the dividend."}
@@ -21,7 +25,10 @@ utilities:
   gics_industries: ["Electric Utilities", "Multi-Utilities", "Independent Power and Renewable Electricity Producers"]
   strategic: true
   why: Regulated, steady demand, funded heavily with debt.
-  valuation: [pe_forward, ev_ebitda]
+  valuation:
+    justified: pb                     # see config/valuation.yaml
+    multiples: [pe_forward, pb]
+    quality: [roe]                       # regulated returns justify the multiple
   kpis:
     net_debt_ebitda: {higher_is_better: false, weight: 0.30, why: "The biggest risk. Utilities run high leverage, so the question is how much is too much."}
     dividend_yield:  {higher_is_better: true,  weight: 0.25, why: "People own utilities for income."}
@@ -32,7 +39,10 @@ materials:
   gics_industries: ["Metals & Mining", "Chemicals", "Construction Materials"]
   strategic: true
   why: The most cyclical sector, so judge returns and resilience.
-  valuation: [ev_ebitda]
+  valuation:
+    justified: ev_ic                     # see config/valuation.yaml
+    multiples: [ev_ebitda]
+    quality: [roic, ebitda_margin]       # low-cost, high-return producers deserve a premium
   kpis:
     roic:            {higher_is_better: true,  weight: 0.30, why: "Mining and chemicals are capital-heavy; the winners earn more on each dollar invested."}
     ebitda_margin:   {higher_is_better: true,  weight: 0.25, why: "Shows who's lowest-cost. The low-cost producer stays profitable when prices drop."}
@@ -43,7 +53,10 @@ autos:
   gics_industries: ["Automobiles", "Automobile Components"]
   strategic: false
   why: Thin margins and an expensive EV transition.
-  valuation: [pe_forward, ev_ebitda]
+  valuation:
+    justified: pe                     # see config/valuation.yaml
+    multiples: [pe_forward, ev_ebitda]
+    quality: [ebit_margin, revenue_cagr_3y]   # margins and share gains justify a higher P/E
   kpis:
     ebit_margin:     {higher_is_better: true,  weight: 0.30, why: "Autos run on low single-digit margins, so small differences matter a lot."}
     fcf_margin:      {higher_is_better: true,  weight: 0.30, why: "Automakers can report profits while burning cash on retooling; FCF shows the truth."}
@@ -56,7 +69,11 @@ tech:
                     "Interactive Media & Services"]
   strategic: true      # chips and AI infrastructure are where export controls bite
   why: Valued on growth. A high P/E is fine if growth justifies it, so judge growth and price-for-growth, not cheapness.
-  valuation: [peg]     # P/E divided by expected growth: high P/E is OK if growth is high enough
+  valuation:
+    justified: pe                     # see config/valuation.yaml
+    assumptions: {high_growth_years: 10}   # growth companies compound for longer than 5 years
+    multiples: [pe_forward, ev_sales]    # EV/sales still works for loss-makers
+    quality: [revenue_cagr_3y, rule_of_40]   # growth justifies the price
   kpis:
     revenue_cagr_3y: {higher_is_better: true,  weight: 0.30, why: "Growth is what tech investors pay for."}
     rule_of_40:      {higher_is_better: true,  weight: 0.30, why: "Revenue growth + EBITDA margin. Balances growth against profitability; above 40 is healthy."}

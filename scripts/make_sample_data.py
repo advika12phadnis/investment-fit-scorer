@@ -6,10 +6,14 @@ tool without a Bloomberg Terminal. Never mix these numbers with real data.
 
 Run:  python scripts/make_sample_data.py
 """
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.pillars.valuation import justified_multiple, load_assumptions  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "sample"
 rng = np.random.default_rng(42)
@@ -113,6 +117,57 @@ LEVELS = {
                       ev_ebitda=(25, 10), pe_forward=(32, 12), env_disclosure=(55, 15), market_cap_usd=(400000, 300000)),
 }
 
+# Extra fields for the quality core, Piotroski F-score and justified multiples.
+# Drawn from a SEPARATE random stream so the original demo numbers don't change.
+# sector: (beta, payout %, WACC %, cost-of-equity premium, gross margin %,
+#          asset turnover, total assets / market cap, LT debt / assets, current ratio)
+EXTRA = {
+    "energy":    (1.0, 45, 8.5, 1.5, 30, 0.70, 1.2, 0.18, 1.2),
+    "utilities": (0.6, 70, 6.5, 2.0, 45, 0.30, 2.0, 0.45, 0.8),
+    "materials": (1.2, 40, 9.0, 1.5, 30, 0.60, 1.0, 0.20, 1.6),
+    "autos":     (1.3, 30, 9.0, 1.5, 17, 0.90, 2.0, 0.35, 1.1),
+    "tech":      (1.2, 15, 9.5, 1.5, 60, 0.60, 0.4, 0.12, 2.0),
+}
+# Demo stories: a value trap (cheap, deteriorating) and an improving company.
+STORY = {"PRAI DEMO Equity": "trap", "NWND DEMO Equity": "improving"}
+
+
+def add_extra_fields(rows: list[dict], sectors: dict[str, str]) -> None:
+    r2 = np.random.default_rng(7)
+    a = load_assumptions()
+    for row in rows:
+        beta, pay, wacc, prem, gm, at, ta_mc, lev, cr = EXTRA[sectors[row["ticker"]]]
+        story = STORY.get(row["ticker"])
+        row["beta"] = round(max(0.2, r2.normal(beta, 0.2)), 2)
+        row["payout_ratio"] = round(min(120, max(0, r2.normal(pay, 12))), 1)
+        row["wacc"] = round(r2.normal(wacc, 0.6), 2)
+        row["cost_equity"] = round(row["wacc"] + prem + r2.normal(0, 0.3), 2)
+        ta = row["market_cap_usd"] * ta_mc
+        roa = row["roic"] * 0.6 + r2.normal(0, 1)
+        sign = {"trap": -1, "improving": 1}.get(story, r2.choice([-1, 1]))
+        cur = dict(
+            roa=roa, total_assets=ta, net_income=roa / 100 * ta,
+            cfo=(roa / 100 + r2.normal(0.03, 0.015)) * ta,
+            lt_debt=max(0.01, r2.normal(lev, 0.05)) * ta,
+            current_ratio=max(0.3, r2.normal(cr, 0.2)), shares_out=1000.0,
+            gross_margin=max(5, r2.normal(gm, 5)), asset_turnover=max(0.1, r2.normal(at, 0.1)),
+        )
+        prior = {k: v * (1 - sign * abs(r2.normal(0.05, 0.03))) for k, v in cur.items()}
+        prior["roa"] = cur["roa"] - sign * abs(r2.normal(1.0, 0.5))
+        prior["lt_debt"] = cur["lt_debt"] * (1 + sign * abs(r2.normal(0.06, 0.03)))      # debt was higher if improving
+        prior["shares_out"] = 1000.0 * (1 + sign * abs(r2.normal(0.01, 0.01)))          # buybacks if improving
+        prior["total_assets"] = ta
+        if story == "trap":
+            cur["cfo"] = cur["net_income"] * 0.6                                        # earnings not backed by cash
+        for k, v in cur.items():
+            row[k] = round(float(v), 3)
+            row[f"{k}_py"] = round(float(prior[k]), 3)
+        # Actual EV / invested capital = justified x noise (the trap looks cheap)
+        just = justified_multiple("ev_ic", pd.Series(row), a)
+        mult = 0.6 if story == "trap" else float(np.exp(r2.normal(0, 0.3)))
+        row["ev_ic"] = round(just * mult, 2) if just else np.nan
+
+
 # Synthetic climate-commitment statements, written to exercise the say-score rules.
 COMMITMENTS = {
     "NWND DEMO Equity": "Net zero across scopes 1, 2 and 3 by 2050; 35 GW of renewable capacity by 2030; cut methane by 80% by 2030 vs 2020.",
@@ -213,6 +268,7 @@ def main() -> None:
         for seg, share in prod.items():
             prod_rows.append({"ticker": tkr, "segment": seg, "value": round(total_rev * share, 1)})
 
+    add_extra_fields(ref_rows, {c[0]: c[2] for c in COMPANIES})
     pd.DataFrame(ref_rows).to_csv(OUT / "reference.csv", index=False)
     pd.DataFrame(geo_rows).to_csv(OUT / "geo_segments.csv", index=False)
     pd.DataFrame(prod_rows).to_csv(OUT / "product_segments.csv", index=False)

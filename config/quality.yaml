@@ -1,0 +1,24 @@
+# Cross-sector quality core, based on Asness, Frazzini & Pedersen,
+# "Quality Minus Junk" (Review of Accounting Studies, 2019): quality =
+# profitability, growth, safety and payout. Gross profitability from
+# Novy-Marx (2013). Every metric is ranked WITHIN the company's sector.
+#
+# The Sector KPIs pillar = (1 - weight) x sector-specific KPIs + weight x this core.
+
+weight_in_pillar: 0.40
+
+components:                 # metric: true if higher is better
+  profitability:
+    gpoa: true              # gross profit / total assets (Novy-Marx)
+    roe: true
+    roa: true
+    cfoa: true              # operating cash flow / total assets
+  growth:                   # QMJ uses 5-yr change in profitability; v1 uses 1-yr change + 3-yr revenue CAGR
+    delta_roa: true
+    revenue_cagr_3y: true
+  safety:
+    beta: false             # lower market risk
+    debt_to_assets: false   # lower leverage
+  payout:
+    payout_ratio: true      # share of earnings paid out
+    share_change: false     # issuing shares dilutes owners (negative = buybacks)

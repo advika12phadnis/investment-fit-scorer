@@ -30,9 +30,9 @@ The multipolar pillar (`src/pillars/multipolar.py`, settings in `config/blocs.ya
 | Part | Weight | Measures |
 |---|---|---|
 | Openness | 40% | How evenly revenue is spread across blocs (1 - HHI) |
-| Bridge | 30% | Revenue from *both* sides of the US-China split, plus revenue from connectors (Gulf, India, Southeast Asia) |
+| Bridge | 30% | Revenue from *both* sides of the US-China split, plus revenue from connectors (Gulf, India, Southeast Asia, Brazil) |
 | Self-reliance | 30% | Strategic sectors only: share of revenue in the home bloc (a proxy until segment asset data is added) |
-| Penalty | -- | Strategic sector with heavy one-sided revenue from the rival side, where export controls bite |
+| Penalty | -- | Strategic sector where the rival bloc is a bigger market than home: cooperation that policy could cut off |
 
 Only the US and China count as "sides." US allies like Japan, Korea and Australia are
 treated as neutral, not as US-side.

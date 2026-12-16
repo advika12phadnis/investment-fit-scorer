@@ -1,0 +1,17 @@
+# Assumptions for justified multiples (src/pillars/valuation.py).
+#
+# A justified multiple is what a company SHOULD trade at given how much it earns
+# on its capital versus what that capital costs (McKinsey "Valuation";
+# Damodaran). Two stages: a high-growth phase, then steady long-run growth.
+
+long_run_growth: 0.03        # growth forever after the high-growth phase (~nominal GDP)
+high_growth_years: 5         # length of the high-growth phase (tech overrides to 10 in sectors.yaml)
+max_high_growth: 0.20        # cap on growth during that phase (3-yr revenue CAGR, floored at 0)
+
+# Score: upside = justified / actual - 1, clipped to +/-50%
+#        score = 50 + 100 x upside   ->  50%+ undervalued = 100, 50%+ overvalued = 0
+upside_clip: 0.50
+
+# Piotroski F-score (0-9). A stock that looks undervalued but scores at or below
+# this is treated as a likely value trap: its valuation score is capped at 50.
+fscore_trap_max: 3

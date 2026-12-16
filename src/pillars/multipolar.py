@@ -9,11 +9,12 @@ Score, 0-100:
   openness       40%  1 - HHI of revenue across blocs (scaled so perfectly even = 100)
   bridge         30%  60%: exposure to BOTH sides of the US-China split
                            = min(US share, China share) / full-credit level
-                      40%: revenue from connector blocs (Gulf, India, SE Asia)
+                      40%: revenue from connector blocs (Gulf, India, SE Asia, Brazil),
+                           excluding the company's own home bloc
   self-reliance  30%  strategic sectors only: home-bloc revenue share / full-credit
                       level. A PROXY -- real local production needs segment asset
                       data (roadmap). Non-strategic sectors: weight goes to the others.
-  penalty             strategic sector with heavy one-sided revenue from the rival side
+  penalty             strategic sector earning more from the rival bloc than from home
 """
 from __future__ import annotations
 
@@ -62,7 +63,8 @@ def bridge_score(us_share: float, china_share: float, connector_share: float,
 
     Part 1 (60%): the SMALLER of its US and China revenue shares, divided by
                   full_credit and capped at 1. Real business on both sides = high.
-    Part 2 (40%): revenue from connector blocs (Gulf, India, SE Asia), same scaling.
+    Part 2 (40%): revenue from connector blocs (see blocs.yaml) outside the
+                  company's home bloc, same scaling.
 
     Examples (full_credit = 20%):
       US 45%, China 20%, connectors 10%  ->  0.6*1.0 + 0.4*0.5  = 80
@@ -94,11 +96,14 @@ def score(ticker: str, ref_row: pd.Series, geo_segments: pd.DataFrame, strategic
     full = cfg["bridge_full_credit"]
 
     openness = diversification(mix, len(cfg["blocs"]))
-    connector_share = sum(mix.get(b, 0) for b in cfg["connectors"])
+    home = home_bloc(ref_row.get("country"), cfg)
+    # Connector revenue counts only OUTSIDE the company's home bloc: a bridge is
+    # a company that sells across the split, not one that happens to be based
+    # in a connector country and sells at home.
+    connector_share = sum(mix.get(b, 0) for b in cfg["connectors"] if b != home)
     bridge = bridge_score(mix.get(us_side, 0), mix.get(cn_side, 0), connector_share, full)
 
     parts = [(openness, 0.4), (bridge, 0.3)]
-    home = home_bloc(ref_row.get("country"), cfg)
     if strategic:
         home_share = mix.get(home, 0) if home else 0
         self_rel = cap(home_share / cfg["self_reliance_full_credit"]) * 100
@@ -116,15 +121,18 @@ def score(ticker: str, ref_row: pd.Series, geo_segments: pd.DataFrame, strategic
     else:
         res.lines.append("self-reliance      --  not a strategic sector, weight moved to openness/bridge")
 
-    # One-sided dependence on the rival, where security matters
+    # Dependence on the rival, where security matters.
+    # Selling to both sides is rewarded (bridge). The penalty applies only when,
+    # in a strategic sector, the rival bloc is a bigger market than the home bloc:
+    # cooperation the company can't afford to lose if policy cuts it off.
     if strategic and home in (us_side, cn_side):
         rival = cn_side if home == us_side else us_side
-        r_share = mix.get(rival, 0)
-        if r_share > cfg["rival_dependence_threshold"]:
-            penalty = 10 + 40 * (r_share - cfg["rival_dependence_threshold"])
+        r_share, h_share = mix.get(rival, 0), mix.get(home, 0)
+        if r_share > h_share:
+            penalty = 10 + 40 * (r_share - h_share)
             sc -= penalty
-            res.flags.append(f"{r_share:.0%} of revenue from the rival side in a strategic sector -- "
-                             f"export-control risk (-{penalty:.0f})")
+            res.flags.append(f"rival bloc ({rival}) {r_share:.0%} of revenue vs. home {h_share:.0%} "
+                             f"in a strategic sector -- dependence / export-control risk (-{penalty:.0f})")
 
     if unalloc > 0.25:
         res.flags.append("over 25% of revenue couldn't be mapped to a bloc -- extend blocs.yaml")

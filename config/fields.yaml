@@ -8,6 +8,7 @@
 # so if a mnemonic is wrong you only fix it here.
 #
 # Derived in code, not pulled: rule_of_40 = revenue_cagr_3y + ebitda_margin
+# Filled in code if missing: pb = pe_forward x roe/100, ev_sales = ev_ebitda x ebitda_margin/100
 
 reference:
   name:            {bbg: NAME}
@@ -28,11 +29,33 @@ kpis:
   capex_to_sales:   {bbg: CAPEX_TO_SALES, verify: true}       # fallback: CAPITAL_EXPEND / SALES_REV_TURN
   rd_to_sales:      {bbg: RESEARCH_AND_DEVELOPMENT_TO_SALES, verify: true}
   revenue_cagr_3y:  {bbg: SALES_3YR_AVG_GROWTH, verify: true}
+  beta:             {bbg: BETA_ADJ_OVERRIDABLE, verify: true}       # QMJ safety
+  payout_ratio:     {bbg: DVD_PAYOUT_RATIO, verify: true}           # QMJ payout
 
 valuation:
   ev_ebitda:        {bbg: CURRENT_EV_TO_T12M_EBITDA}
   pe_forward:       {bbg: BEST_PE_RATIO}
   peg:              {bbg: BEST_PEG_RATIO, verify: true}   # forward P/E / expected EPS growth
+  pb:               {bbg: PX_TO_BOOK_RATIO}
+  ev_sales:         {bbg: EV_TO_T12M_SALES, verify: true}
+  enterprise_value: {bbg: CURR_ENTP_VAL}
+  invested_capital: {bbg: TOTAL_INVESTED_CAPITAL, verify: true}     # ev_ic = enterprise_value / invested_capital
+  wacc:             {bbg: WACC, verify: true}                       # percent
+  cost_equity:      {bbg: WACC_COST_EQUITY, verify: true}           # percent
+
+# Pulled twice: latest fiscal year, and the year before (suffix _py), using the
+# relative-period override below. Feeds the Piotroski F-score and QMJ growth.
+financials_prior_override: {EQY_FUND_RELATIVE_PERIOD: "-1FY"}   # verify: the override name/format
+financials:
+  roa:              {bbg: RETURN_ON_ASSET}
+  cfo:              {bbg: CF_CASH_FROM_OPER}
+  net_income:       {bbg: NET_INCOME}
+  total_assets:     {bbg: BS_TOT_ASSET}
+  lt_debt:          {bbg: BS_LT_BORROW}
+  current_ratio:    {bbg: CUR_RATIO}
+  shares_out:       {bbg: BS_SH_OUT}
+  gross_margin:     {bbg: GROSS_MARGIN}
+  asset_turnover:   {bbg: ASSET_TURNOVER, verify: true}
 
 esg:
   # Disclosure score, NOT performance. Used only as a secondary "do" input,

@@ -24,9 +24,15 @@ def load_fields() -> dict:
     """Flatten fields.yaml into {internal_name: spec} for bdp-style fields."""
     cfg = yaml.safe_load((ROOT / "config" / "fields.yaml").read_text())
     flat = {}
-    for group in ("reference", "kpis", "valuation", "esg"):
+    for group in ("reference", "kpis", "valuation", "esg", "financials"):
         flat.update(cfg[group])
     return flat, cfg["segments"]
+
+
+def load_prior_spec() -> tuple[dict, dict]:
+    """Financial fields to pull again for the prior fiscal year, and the override."""
+    cfg = yaml.safe_load((ROOT / "config" / "fields.yaml").read_text())
+    return cfg["financials"], cfg["financials_prior_override"]
 
 
 class MockSource:
@@ -94,6 +100,13 @@ class BloombergSource:
             raw = self.blp.bdp(tickers=tickers, flds=list(mnem_to_name), **dict(override_items))
             raw.columns = [c.upper() for c in raw.columns]          # xbbg lowercases columns
             frames.append(raw.rename(columns=mnem_to_name))
+        # Prior fiscal year for the financials (Piotroski + QMJ growth), suffix _py
+        fin, prior_override = load_prior_spec()
+        mnem_to_py = {spec["bbg"]: f"{name}_py" for name, spec in fin.items()}
+        raw = self.blp.bdp(tickers=tickers, flds=list(mnem_to_py), **prior_override)
+        raw.columns = [c.upper() for c in raw.columns]
+        frames.append(raw.rename(columns=mnem_to_py))
+
         out = pd.concat(frames, axis=1).reindex(tickers)
         for col in out.columns:                                      # numbers as numbers
             if col not in ("name", "gics_sector", "gics_industry", "country"):

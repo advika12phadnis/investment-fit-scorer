@@ -26,11 +26,11 @@ data, models or documents from that firm. The investment thesis behind it is in
 
 | Pillar | Question | How |
 |---|---|---|
-| Sector KPIs | Is it strong on what matters *in its sector*? | Percentile vs. peers on sector-specific KPIs (`config/sectors.yaml`) |
+| Sector KPIs | Is it a high-quality business, judged the way its sector is judged? | 60% sector-specific KPIs (`config/sectors.yaml`) + 40% quality core from *Quality Minus Junk* (Asness, Frazzini & Pedersen, 2019): profitability (incl. Novy-Marx gross profitability), growth, safety, payout -- all ranked within sector (`config/quality.yaml`) |
 | Say vs. do | Do climate commitments match spending? | Rules-based 0-3 score on commitment text vs. low-carbon capex share among peers |
 | MVV | Does it live its stated mission and values? | Specificity of the stated purpose (auto), share of revenue in purpose-linked segments (data), contradictions (analyst judgment) |
 | Multipolar | Is it positioned to work with both sides? | Openness across blocs, bridge exposure to both the US and China plus connectors, self-reliance in strategic sectors, penalty for one-sided rival dependence |
-| Valuation | Is it cheap vs. peers, for what it is? | Sector-specific multiples vs. peers. Tech uses PEG (P/E ÷ growth), so a high P/E backed by growth isn't penalized |
+| Valuation | Is the price fair for what the business earns on its capital? | Actual multiple vs. a justified multiple from return on capital vs. cost of capital, two-stage growth (McKinsey *Valuation*; Damodaran): EV/invested capital (ROIC vs. WACC) for energy and materials, P/B (ROE vs. cost of equity) for utilities, P/E for autos and tech. Piotroski F-score (2000) flags value traps. Assumptions in `config/valuation.yaml` |
 
 4. **Portfolio fit.** Each mandate in `config/portfolios/` sets pillar weights, hard
    screens (market cap, leverage, dividend yield), and limits. The tool checks whether
@@ -84,6 +84,8 @@ setup in particular needs checking on first run. Pulled data is never committed.
   judges, and flags when they disagree.
 - **Bloc definitions are judgment calls** (`config/blocs.yaml`), and companies report
   geographic segments inconsistently. Unmapped revenue is shown, not hidden.
+- **Justified multiples depend on assumptions** -- cost of capital, growth, and how long high growth lasts (`config/valuation.yaml`). The model is deliberately conservative: markets often price longer growth runways for tech than 10 years, so tech can look overvalued.
+- **QMJ is adapted, not replicated.** The paper uses 5-year changes in profitability for growth; v1 uses the 1-year change plus 3-year revenue CAGR.
 - **Weights are choices, not estimates.** They encode a view; change them and the ranking changes.
 
 ## Roadmap

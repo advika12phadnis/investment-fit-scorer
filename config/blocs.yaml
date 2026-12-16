@@ -12,14 +12,17 @@ blocs:
   india:            ["india"]
   southeast_asia:   ["southeast asia", "asean", "singapore", "indonesia", "vietnam", "malaysia", "thailand", "philippines"]
   allied_asia:      ["japan", "korea", "australia", "taiwan", "asia pacific", "apac", "asia"]
-  latam_africa:     ["latin america", "south america", "brazil", "africa", "nigeria"]
+  brazil:           ["brazil"]
+  latam_africa:     ["latin america", "south america", "africa", "nigeria"]
 
 # The two sides of the US-China split. Everything else is neutral --
 # including US allies, which are deliberately NOT counted as "US side".
 sides: [us_north_america, china]
 
-# Blocs that sell to all sides (see THESIS.md).
-connectors: [gulf, india, southeast_asia]
+# Blocs that sell to all sides (see THESIS.md). Test for adding one: does it do
+# significant business with both the US and China without being cut off by either?
+# A company's sales in its OWN home bloc never count as connector revenue.
+connectors: [gulf, india, southeast_asia, brazil]
 
 # Bridge credit is full once each side (or connectors) reaches this share.
 bridge_full_credit: 0.20
@@ -27,9 +30,10 @@ bridge_full_credit: 0.20
 # Self-reliance credit (strategic sectors only) is full at this home-bloc share.
 self_reliance_full_credit: 0.50
 
-# One-sided dependence on the rival side, in a strategic sector, above this
-# share of revenue triggers the penalty.
-rival_dependence_threshold: 0.30
+# Rival-dependence penalty (strategic sectors only): applies when a US or
+# Chinese company earns more from the other side than from its home bloc.
+# Penalty = 10 + 40 x (rival share - home share). Selling to both sides
+# without depending on the rival is rewarded through the bridge score instead.
 
 # Company country of domicile -> home bloc.
 home_bloc:
@@ -40,4 +44,5 @@ home_bloc:
   india: ["India", "IN"]
   southeast_asia: ["Singapore", "Indonesia", "Vietnam", "Malaysia", "Thailand", "SG", "ID", "VN", "MY", "TH"]
   allied_asia: ["Japan", "South Korea", "Australia", "Taiwan", "JP", "KR", "AU", "TW"]
-  latam_africa: ["Brazil", "South Africa", "Nigeria", "BR", "ZA", "NG"]
+  brazil: ["Brazil", "BR"]
+  latam_africa: ["South Africa", "Nigeria", "Argentina", "Chile", "ZA", "NG", "AR", "CL"]
