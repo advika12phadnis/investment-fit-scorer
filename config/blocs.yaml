@@ -15,8 +15,9 @@ blocs:
   brazil:           ["brazil"]
   latam_africa:     ["latin america", "south america", "africa", "nigeria"]
 
-# The two sides of the US-China split. Everything else is neutral --
-# including US allies, which are deliberately NOT counted as "US side".
+# The two sides of the main split, US-China. Any company selling to both earns
+# full bridge credit. US allies are deliberately NOT counted as "US side".
+# Europe-China is a second, lighter pair -- see policy_pairs below.
 sides: [us_north_america, china]
 
 # Blocs that sell to all sides (see THESIS.md). Test for adding one: does it do
@@ -30,10 +31,37 @@ bridge_full_credit: 0.20
 # Self-reliance credit (strategic sectors only) is full at this home-bloc share.
 self_reliance_full_credit: 0.50
 
-# Rival-dependence penalty (strategic sectors only): applies when a US or
-# Chinese company earns more from the other side than from its home bloc.
-# Penalty = 10 + 40 x (rival share - home share). Selling to both sides
-# without depending on the rival is rewarded through the bridge score instead.
+# Policy-exposed pairs: blocs whose trade with each other policy could cut off.
+#
+# Penalty (strategic sectors only): applies when a company based in one bloc of
+# the pair earns more from the other bloc than from home.
+#   penalty = penalty_base + penalty_slope x (rival share - home share)
+# If a company is exposed in two pairs, only the bigger penalty counts.
+#
+# bridge_credit: how much a company based in the pair earns for real sales in
+# BOTH blocs, relative to the US-China bridge (0.5 = half). It is not added to
+# the US-China bridge -- the better of the two counts. US-China has no entry here
+# because its bridge credit comes from `sides` above and is open to companies
+# from anywhere.
+#
+# For both pairs, the credit is kept even when the penalty applies: partnership
+# still counts for something. So in strategic sectors, with home and rival each
+# at 20%+ of revenue, the penalty only outweighs the credit once the rival is
+# more than 20 percentage points bigger than home.
+#
+# Europe-China is half of US-China on both. The half is my judgment call.
+# This measures SALES: retaliation / lost market access, not supplier risk.
+# The europe bloc includes the UK and Norway, which are outside the EU.
+policy_pairs:
+  - blocs: [us_north_america, china]
+    penalty_base: 10
+    penalty_slope: 40
+    risk: "export-control risk"
+  - blocs: [europe, china]
+    penalty_base: 5
+    penalty_slope: 20
+    bridge_credit: 0.5
+    risk: "retaliation / market-access risk"
 
 # Company country of domicile -> home bloc.
 home_bloc:
